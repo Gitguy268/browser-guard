@@ -48,7 +48,7 @@ jobs:
           python-version: "3.12"
 
       - name: Download the published models
-        run: pip install -q huggingface_hub && hf download Lucasgitguy-co/browser-guard --include "url_cleaner/*" "injection_guard/*" --local-dir models
+        run: pip install -q huggingface_hub && hf download Lucasgitguy-co/browser-guard --exclude "pytorch/*" --local-dir models
 
       - name: guard.ts matches Python token ids and probabilities
         working-directory: js

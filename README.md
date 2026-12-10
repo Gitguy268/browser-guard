@@ -37,7 +37,7 @@ Both run on the CPU through ONNX Runtime, in Node (`guard.ts`) or Python. They w
 Download the models:
 
 ```sh
-hf download Lucasgitguy-co/browser-guard --include "url_cleaner/*" "injection_guard/*" --local-dir guard-models
+hf download Lucasgitguy-co/browser-guard --exclude "pytorch/*" --local-dir guard-models
 ```
 
 In Node 22.18 or later (the file is plain erasable TypeScript, no build step):

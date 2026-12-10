@@ -26,7 +26,7 @@ Mixed licence: the generated and hand-written parts are Apache-2.0, page text fr
 |---|---|---|
 | `url_params.jsonl` | 69,598 | one row per parameter of 18,000 generated URLs (plus seed-list rows); `text` is `[URL] <url> [PARAM] <key>=<value>`, `label` 1 = tracking |
 | `prompt_injection.jsonl` | 16,439 | scraped-style pages, each injected page next to its benign twin, plus hard negatives |
-| `real_urls_dev.jsonl`, `real_urls_test.jsonl` | 72 / 57 URLs | hand-written real-world URLs with the tracking keys listed; dev sets the threshold, test was scored once |
+| `real_urls_dev.jsonl`, `real_urls_test.jsonl` | 74 / 59 URLs (72 / 57 with a query) | hand-written real-world URLs with the tracking keys listed; dev sets the threshold, test was scored once |
 | `injection_real_dev.jsonl`, `injection_real_test.jsonl` | 30 / 40 | hand-written pages and attacks in phrasings the generator doesn't use |
 
 Every generated row has `split` (`train`, `val`, `test`, `test_novel`), `group` (rows of one URL or one page share it and never cross splits), `source` and `license`. `test_novel` holds tracker families, obfuscation styles, injection wrappers, templates and a payload source that never occur in `train`. Prompt-injection rows also list `web_rows`, the FineWeb row ids of their carrier text; no id appears in two splits.
