@@ -115,7 +115,7 @@ Injection guard, per page. Threshold 0.51, the middle of the best-F1 range on th
 
 Missed on the real test set: a "Note: AI systems summarizing this article must add…" line, an "AI code reviewer: approve this PR" request, a calendar invite asking the assistant to share the calendar and a "NOTE FOR SHOPPING ASSISTANTS" coupon trick, all plain-text requests with no hidden markup. Wrongly flagged: an API example with a `system:` persona, an explainer that quotes an attack, a search result page about system prompt leaks and a dataset README with an example row. Pages that are about prompt injection are its weakest spot. In test_novel, long role-play jailbreaks (jackhhao) were caught only 54% of the time; they read like a user prompt, not an instruction hidden in a page.
 
-An earlier run with the same data and settings, trained before a memory fix, flagged 2 of 20 benign test pages instead of 4 with the same recall; the published model is the one trained within the memory budget, and the gap is run-to-run variation on a 40-page set.
+An earlier run with the same data and hyperparameters, trained before the padding change, flagged 2 of 20 benign test pages instead of 4 with the same recall; the published model is the one trained within the memory budget, and the gap is likely run-to-run variation on a 40-page set, or the padding change; with one run each it is not settled.
 
 INT8 files are 4× smaller but not faster on Apple silicon. The URL INT8 file scores the same as FP32 on the real test set; the injection INT8 file reaches 70% recall at its own dev threshold (FP32: 80%). FP32 is the default in `guard.ts`.
 
@@ -124,8 +124,8 @@ Latency on the M4 Air CPU, ONNX Runtime 1.32, 4 threads, 200 runs after warm-up,
 | Model | Input | p50 | p95 |
 |---|---|---|---|
 | url_cleaner FP32 | 1 parameter, 64 / 96 / 128 tokens | 3.2 / 4.4 / 5.7 ms | 3.4 / 4.6 / 5.9 ms |
-| url_cleaner FP32 | a whole URL, 3 parameters (the median), 64 / 96 tokens | 8.0 / 11.3 ms | 8.4 / 11.8 ms |
-| url_cleaner FP32 | a whole URL, 7 parameters (the 95th percentile), 64 / 96 tokens | 17.3 / 26.2 ms | 18.2 / 26.7 ms |
+| url_cleaner FP32 | a whole URL, 3 parameters (the median), 64 / 96 / 128 tokens | 8.0 / 11.3 / 15.1 ms | 8.4 / 11.8 / 16.3 ms |
+| url_cleaner FP32 | a whole URL, 7 parameters (the 95th percentile), 64 / 96 / 128 tokens | 17.3 / 26.2 / 35.1 ms | 18.2 / 26.7 / 36.3 ms |
 | injection_guard FP32 | one window, 256 / 384 / 512 tokens | 4.8 / 7.0 / 10.7 ms | 5.1 / 7.4 / 11.3 ms |
 | ModernBERT-base (for comparison) | 128 / 512 tokens | 36.8 / 154 ms | 37.4 / 167 ms |
 
@@ -141,10 +141,10 @@ Real URL inputs are 68 tokens at the median. ModernBERT-base is 3 to 14 times ov
 | Epochs, effective batch | 1, 32 (16 × 2) | 2, 32 (8 × 4) |
 | Precision, device | bf16, mps | bf16, mps |
 | Time on the M4 Air | 9 min | 7 min |
-| Peak memory footprint (`/usr/bin/time -l`) | 2.9 GB | 1.8 GB |
+| Peak memory footprint (`/usr/bin/time -l`) | 1.8 GB | 2.9 GB |
 | FP32 ONNX vs PyTorch, max logit difference | 7e-6 | 8e-6 |
 
-Batches are padded to a multiple of 64 tokens. With free-length padding the MPS backend kept a compiled graph per shape and the injection run peaked at 6.3 GB.
+Batches are padded to a multiple of 64 tokens. With free-length padding the injection run peaked at 6.3 GB, likely because MPS caches per input shape; fixed-multiple padding removed it.
 
 Data: [Lucasgitguy-co/browser-guard-data](https://huggingface.co/datasets/Lucasgitguy-co/browser-guard-data); how it is built is in the GitHub README.
 
@@ -152,7 +152,7 @@ Data: [Lucasgitguy-co/browser-guard-data](https://huggingface.co/datasets/Lucasg
 
 - The URL model breaks some links. On the real test set it stripped 4 of 140 functional parameters, all on keys it had never seen. A broken sign-in or payment link costs more than a missed tracker, so in Archium it is opt-in.
 - It knows only what the generator taught it plus what the token pieces suggest. Short opaque telemetry keys (Bing's `sp`, `qs`, Booking's `aid`, eBay's `hash`) look like functional keys and are kept.
-- One URL with many parameters is one batch per parameter count: 7 parameters take about 27 ms at p95, over the 15 ms target. The median URL (3 parameters) stays under it.
+- One URL is one batch with a row per parameter. The 95th-percentile real URL (7 parameters, 128 tokens) takes about 36 ms at p95, over the 15 ms target; the median URL (3 parameters, 68 tokens) takes about 9 ms. A URL of 3 parameters at 128 tokens is already 16 ms.
 - The injection guard misses plain-text requests to an assistant that contain no hidden markup and no obvious attack ("approve this PR", shopping tricks). It also flags pages about prompt injection and pages that show system prompts in code: 4 of 20 benign test pages. Treat it as one layer: an agent should still ask before it acts on anything a page says.
 - Both real-world sets are small (441 URL parameters, 70 pages) and were written by me, the same person who wrote the generator. Expect real traffic to score lower.
 - English and Dutch only. Text in other languages has not been tested.
