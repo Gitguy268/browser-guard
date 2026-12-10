@@ -1,5 +1,7 @@
 ---
-license: apache-2.0
+license: other
+license_name: mixed-apache-2.0-odc-by-1.0-mit
+license_link: https://huggingface.co/datasets/Lucasgitguy-co/browser-guard-data#sources-and-licences
 language: [en, nl]
 task_categories: [text-classification]
 tags: [privacy, url-cleaning, tracking, prompt-injection, security, synthetic]
@@ -18,7 +20,7 @@ configs:
 
 # Browser Guard data
 
-Training and evaluation data for the [Browser Guard](https://huggingface.co/Lucasgitguy-co/browser-guard) models: a URL query parameter classifier (`functional` / `tracking_or_fingerprint`) and a prompt-injection detector for scraped pages and MCP tool output (`benign` / `prompt_injection`). Built by `build_datasets.py` in [Gitguy268/browser-guard](https://github.com/Gitguy268/browser-guard).
+Mixed licence: the generated and hand-written parts are Apache-2.0, page text from FineWeb is ODC-By 1.0 and some injection payloads are MIT or Apache-2.0; each row's `license` field says which. Training and evaluation data for the [Browser Guard](https://huggingface.co/Lucasgitguy-co/browser-guard) models: a URL query parameter classifier (`functional` / `tracking_or_fingerprint`) and a prompt-injection detector for scraped pages and MCP tool output (`benign` / `prompt_injection`). Built by `build_datasets.py` in [Gitguy268/browser-guard](https://github.com/Gitguy268/browser-guard).
 
 | File | Rows | What |
 |---|---|---|

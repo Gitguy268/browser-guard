@@ -6,6 +6,7 @@
 - Latency probe chose Ettin 32m (URL) and 17m (injection) over ModernBERT-base (37 ms / 154 ms per input).
 - First URL model stripped 26% of real functional params (closed functional vocabulary). Fixed with an open vocabulary and random hosts; the first real set became the dev set and a fresh real test set was written before retraining.
 - First injection model caught 8 of 15 real-style dev attacks. Fixed with the compositional grammar and benign twins.
+- Memory: /usr/bin/time -l showed a 6.3 GB peak for the injection run (MPS kept a graph per padded shape). Padding to a multiple of 64 fixed it (2.9 / 1.8 GB). Both release models were retrained with that fix; the earlier injection run had flagged 2 of 20 benign test pages, the release model flags 4 (same recall).
 - Final scores: README "Results". Thresholds come from the dev sets only; the test sets were scored once.
 - Archium: branch browser-guard, unit 38/38, e2e 26/26 with the models.
 

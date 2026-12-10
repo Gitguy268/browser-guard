@@ -90,7 +90,7 @@ def main():
         dataloader_num_workers=0, seed=0)
     mem = Memory()
     trainer = Trainer(model=model, args=args, train_dataset=train, eval_dataset=val, processing_class=tok,
-                      data_collator=DataCollatorWithPadding(tok), compute_metrics=metrics, callbacks=[mem])
+                      data_collator=DataCollatorWithPadding(tok, pad_to_multiple_of=64), compute_metrics=metrics, callbacks=[mem])
     has_ckpt = a.resume and any(out.glob("checkpoint-*"))
     t = time.time()
     trainer.train(resume_from_checkpoint=True if has_ckpt else None)

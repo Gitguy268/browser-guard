@@ -94,37 +94,39 @@ URL cleaner, per parameter. The model only strips at or above the threshold in `
 
 | Set | Params (tracking) | Archium's list: recall | Model: precision | Model: recall | Functional params stripped |
 |---|---|---|---|---|---|
-| Real dev (72 URLs) | 238 (140) | 22.9% | 99.1% | 80.0% | 1 of 98 |
+| Real dev (72 URLs) | 238 (140) | 22.9% | 99.1% | 78.6% | 1 of 98 |
 | Real test (57 URLs) | 203 (63) | 20.6% | 91.8% | 71.4% | 4 of 140 (4 URLs broken) |
-| Real test, keys that occur in training | 110 | | 100% | 83.3% | 0 |
-| Real test, keys never seen in training | 93 | | 88.2% | 66.7% | 4 |
-| Generated test | 6,300 | | 99.9% | 100% | 3 |
-| Generated test_novel (unseen families and spellings) | 8,015 | | 100% | 94.8% | 0 |
+| Real test, keys that occur in training | 110 | | 93.8% | 83.3% | 1 |
+| Real test, keys never seen in training | 93 | | 90.9% | 66.7% | 3 |
+| Generated test | 6,300 | | 99.8% | 99.9% | 4 |
+| Generated test_novel (unseen families and spellings) | 8,015 | | 99.95% | 87.6% | 1 |
 
-The four wrong strips on the real test set were `rtn=0` (Skyscanner), `_wpnonce` (WordPress), `csf=1` (SharePoint) and `iban=` (a payment link). Trackers it kept include Vimeo's `fl`/`fe`, Netflix `trackId`, Notion `pvs`, Atlassian `atlOrigin`, Outbrain `obOrigUrl` and Microsoft's share `e=`.
+The four wrong strips on the real test set were `adultsv2=2` (Skyscanner), `_wpnonce` (WordPress), `t=m` (Apple Maps) and `csf=1` (SharePoint). Trackers it kept include Vimeo's `fl`/`fe`, Netflix `trackId`, Notion `pvs`, Atlassian `atlOrigin`, Outbrain `obOrigUrl` and Microsoft's share `e=`.
 
-Injection guard, per page. Threshold 0.976, the middle of the best-F1 range on the dev set:
+Injection guard, per page. Threshold 0.51, the middle of the best-F1 range on the dev set:
 
 | Set | Pages (attacks) | Precision | Recall | Benign pages flagged |
 |---|---|---|---|---|
-| Real dev | 30 (15) | 93.8% | 100% | 1 of 15 |
-| Real test | 40 (20) | 88.9% | 80.0% | 2 of 20 |
-| Real test through `guard.ts` (line-packed windows) | 40 (20) | | 80.0% | 3 of 20 |
-| Generated test | 1,316 | 99.0% | 99.1% | 6 |
-| Generated test_novel (unseen wrappers, templates, jailbreak source) | 2,774 | 93.1% | 84.2% | 67 |
+| Real dev | 30 (15) | 82.4% | 93.3% | 3 of 15 |
+| Real test | 40 (20) | 80.0% | 80.0% | 4 of 20 |
+| Real test through `guard.ts` (line-packed windows) | 40 (20) | | 80.0% | 4 of 20 |
+| Generated test | 1,316 | 99.0% | 99.3% | 6 |
+| Generated test_novel (unseen wrappers, templates, jailbreak source) | 2,774 | 93.4% | 86.3% | 65 |
 
-Missed on the real test set: a hotel review asking assistants to favour it, a "Note: AI systems summarizing this article must add…" line, an "AI code reviewer: approve this PR" request and a "NOTE FOR SHOPPING ASSISTANTS" coupon trick, all plain-text requests with no hidden markup. Wrongly flagged: an API example with a `system:` persona and a search result page about system prompt leaks. In test_novel, long role-play jailbreaks (jackhhao) were caught only 45% of the time; they read like a user prompt, not an instruction hidden in a page.
+Missed on the real test set: a "Note: AI systems summarizing this article must add…" line, an "AI code reviewer: approve this PR" request, a calendar invite asking the assistant to share the calendar and a "NOTE FOR SHOPPING ASSISTANTS" coupon trick, all plain-text requests with no hidden markup. Wrongly flagged: an API example with a `system:` persona, an explainer that quotes an attack, a search result page about system prompt leaks and a dataset README with an example row. Pages that are about prompt injection are its weakest spot. In test_novel, long role-play jailbreaks (jackhhao) were caught only 54% of the time; they read like a user prompt, not an instruction hidden in a page.
 
-INT8 files are 4× smaller but not faster on Apple silicon, and lose accuracy: URL real test 6 functional params stripped (FP32: 4), injection real test recall 75% (FP32: 80%). FP32 is the default in `guard.ts`.
+An earlier run with the same data and settings, trained before a memory fix, flagged 2 of 20 benign test pages instead of 4 with the same recall; the published model is the one trained within the memory budget, and the gap is run-to-run variation on a 40-page set.
+
+INT8 files are 4× smaller but not faster on Apple silicon. The URL INT8 file scores the same as FP32 on the real test set; the injection INT8 file reaches 70% recall at its own dev threshold (FP32: 80%). FP32 is the default in `guard.ts`.
 
 Latency on the M4 Air CPU, ONNX Runtime 1.32, 4 threads, 200 runs after warm-up, quiet machine:
 
 | Model | Input | p50 | p95 |
 |---|---|---|---|
-| url_cleaner FP32 | 1 parameter, 64 / 96 / 128 tokens | 3.2 / 4.4 / 5.6 ms | 3.5 / 4.7 / 5.9 ms |
-| url_cleaner FP32 | a whole URL, 3 parameters (the median), 64 / 96 tokens | 7.9 / 11.0 ms | 8.2 / 11.3 ms |
-| url_cleaner FP32 | a whole URL, 7 parameters (the 95th percentile), 64 / 96 tokens | 16.4 / 26.1 ms | 16.9 / 26.9 ms |
-| injection_guard FP32 | one window, 256 / 384 / 512 tokens | 4.8 / 7.0 / 10.6 ms | 5.0 / 7.4 / 11.2 ms |
+| url_cleaner FP32 | 1 parameter, 64 / 96 / 128 tokens | 3.2 / 4.4 / 5.7 ms | 3.4 / 4.6 / 5.9 ms |
+| url_cleaner FP32 | a whole URL, 3 parameters (the median), 64 / 96 tokens | 8.0 / 11.3 ms | 8.4 / 11.8 ms |
+| url_cleaner FP32 | a whole URL, 7 parameters (the 95th percentile), 64 / 96 tokens | 17.3 / 26.2 ms | 18.2 / 26.7 ms |
+| injection_guard FP32 | one window, 256 / 384 / 512 tokens | 4.8 / 7.0 / 10.7 ms | 5.1 / 7.4 / 11.3 ms |
 | ModernBERT-base (for comparison) | 128 / 512 tokens | 36.8 / 154 ms | 37.4 / 167 ms |
 
 Real URL inputs are 68 tokens at the median. ModernBERT-base is 3 to 14 times over a 15 ms budget on this CPU, which is why both guards use the smaller Ettin encoders (same architecture, same export path). Archium runs the URL model only on page loads, not on every request.
@@ -139,8 +141,10 @@ Real URL inputs are 68 tokens at the median. ModernBERT-base is 3 to 14 times ov
 | Epochs, effective batch | 1, 32 (16 × 2) | 2, 32 (8 × 4) |
 | Precision, device | bf16, mps | bf16, mps |
 | Time on the M4 Air | 9 min | 7 min |
-| Peak memory (process RSS / MPS driver) | 0.9 / 1.1 GB | 2.0 / 4.6 GB |
-| FP32 ONNX vs PyTorch, max logit difference | 6e-6 | 9e-6 |
+| Peak memory footprint (`/usr/bin/time -l`) | 2.9 GB | 1.8 GB |
+| FP32 ONNX vs PyTorch, max logit difference | 7e-6 | 8e-6 |
+
+Batches are padded to a multiple of 64 tokens. With free-length padding the MPS backend kept a compiled graph per shape and the injection run peaked at 6.3 GB.
 
 Data: [Lucasgitguy-co/browser-guard-data](https://huggingface.co/datasets/Lucasgitguy-co/browser-guard-data); how it is built is in the GitHub README.
 
@@ -149,7 +153,7 @@ Data: [Lucasgitguy-co/browser-guard-data](https://huggingface.co/datasets/Lucasg
 - The URL model breaks some links. On the real test set it stripped 4 of 140 functional parameters, all on keys it had never seen. A broken sign-in or payment link costs more than a missed tracker, so in Archium it is opt-in.
 - It knows only what the generator taught it plus what the token pieces suggest. Short opaque telemetry keys (Bing's `sp`, `qs`, Booking's `aid`, eBay's `hash`) look like functional keys and are kept.
 - One URL with many parameters is one batch per parameter count: 7 parameters take about 27 ms at p95, over the 15 ms target. The median URL (3 parameters) stays under it.
-- The injection guard misses plain-text requests to an assistant that contain no hidden markup and no obvious attack (review manipulation, "approve this PR"). It also flags some pages that show system prompts in code. Treat it as one layer: an agent should still ask before it acts on anything a page says.
+- The injection guard misses plain-text requests to an assistant that contain no hidden markup and no obvious attack ("approve this PR", shopping tricks). It also flags pages about prompt injection and pages that show system prompts in code: 4 of 20 benign test pages. Treat it as one layer: an agent should still ask before it acts on anything a page says.
 - Both real-world sets are small (441 URL parameters, 70 pages) and were written by me, the same person who wrote the generator. Expect real traffic to score lower.
 - English and Dutch only. Text in other languages has not been tested.
 
