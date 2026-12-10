@@ -1,0 +1,34 @@
+name: Wrong verdict
+description: A parameter stripped that a page needs, a tracker kept, or a page flagged (or missed) as prompt injection
+labels: [bug]
+body:
+  - type: dropdown
+    id: model
+    attributes:
+      label: Model
+      options: [url_cleaner, injection_guard]
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Input
+      description: The URL, or the page text (shorten it to the part that matters). Remove tokens, emails and anything private first.
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: What the guard did
+      description: e.g. stripped `pwd=` from a Zoom link, or flagged a docs page
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What it should do
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Where you ran it (Archium, guard.ts, Python) and whether FP32 or INT8.

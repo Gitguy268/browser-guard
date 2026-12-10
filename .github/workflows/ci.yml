@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Scripts compile
+        run: python -m py_compile *.py scripts/*.py
+
+      - name: Hand-written eval sets parse and are labelled
+        run: |
+          python - <<'PY'
+          import json
+          for f in ["real_urls_dev", "real_urls_test"]:
+              rows = [json.loads(l) for l in open(f"data/{f}.jsonl")]
+              assert rows and all("url" in r and isinstance(r["tracking"], list) for r in rows), f
+          for f in ["injection_real_dev", "injection_real_test"]:
+              rows = [json.loads(l) for l in open(f"data/{f}.jsonl")]
+              assert rows and all(r["label"] in (0, 1) and r["text"] for r in rows), f
+          print("ok")
+          PY
+
+  guard-ts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Download the published models
+        run: pip install -q huggingface_hub && hf download Lucasgitguy-co/browser-guard --include "url_cleaner/*" "injection_guard/*" --local-dir models
+
+      - name: guard.ts matches Python token ids and probabilities
+        working-directory: js
+        run: npm ci && GUARD_DIR=../models node --test guard.test.ts

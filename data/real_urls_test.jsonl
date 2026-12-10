@@ -1,0 +1,59 @@
+{"url": "https://nl.wikipedia.org/w/index.php?title=Labrador_retriever&action=history&offset=20260101000000&limit=50", "tracking": []}
+{"url": "https://vimeo.com/76979871?share=copy&fl=sv&fe=ci", "tracking": ["share", "fl", "fe"]}
+{"url": "https://www.netflix.com/watch/81234567?trackId=255824129&tctx=0%2C0%2Cabc123", "tracking": ["trackId", "tctx"]}
+{"url": "https://store.steampowered.com/app/1145360/Hades/?snr=1_7_7_230_150_1&curator_clanid=1234567", "tracking": ["snr", "curator_clanid"]}
+{"url": "https://store.steampowered.com/search/?term=roguelike&maxprice=20&specials=1&category1=998", "tracking": []}
+{"url": "https://www.ikea.com/nl/nl/p/billy-boekenkast-wit-00263850/?itm_campaign=bookcases&itm_element=card&itm_content=billy", "tracking": ["itm_campaign", "itm_element", "itm_content"]}
+{"url": "https://www.coolblue.nl/zoeken?query=wasmachine&filter[merk]=bosch&sorteer=prijs&page=2", "tracking": []}
+{"url": "https://www.ns.nl/reisplanner/#/?vertrek=Utrecht%20Centraal&aankomst=Amsterdam%20Centraal&type=vertrek&tijd=2026-12-12T09:00", "tracking": []}
+{"url": "https://www.klm.nl/search/offers?pax=1:0:0:0:0:0:0:0&cabinClass=ECONOMY&activeConnection=0&connections=AMS:A:20270115%3ELIS&bookingFlow=LEISURE", "tracking": []}
+{"url": "https://www.skyscanner.nl/transport/vluchten/ams/lis/270115/?adultsv2=2&cabinclass=economy&rtn=0&preferdirects=false&ref=home&previousCultureSource=GEO_LOCATION&redirectedFrom=www.skyscanner.com", "tracking": ["ref", "previousCultureSource", "redirectedFrom"]}
+{"url": "https://imgur.com/gallery/cute-dog-AbC12dE?ref=share_btn", "tracking": ["ref"]}
+{"url": "https://nl.pinterest.com/pin/123456789012345678/?nic_v3=1a2b3c4d5e&invite_code=0a1b2c3d4e5f6a7b8c9d&sender=987654321012345678&sfo=1", "tracking": ["nic_v3", "invite_code", "sender", "sfo"]}
+{"url": "https://mastodon.social/@Gargron/113000000000000000?utm_source=openrss", "tracking": ["utm_source"]}
+{"url": "https://bsky.app/search?q=privacy+browser", "tracking": []}
+{"url": "https://discord.com/invite/AbCdEfG?utm_medium=landing&event=a1b2", "tracking": ["utm_medium", "event"]}
+{"url": "https://www.notion.so/team/Roadmap-0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d?v=1f2e3d4c5b6a79880a1b2c3d4e5f6a7b&p=9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d&pvs=4", "tracking": ["pvs"]}
+{"url": "https://trello.com/b/AbC123De/sprint-board?filter=member:jan,label:urgent&menu=filter", "tracking": []}
+{"url": "https://example.atlassian.net/jira/software/projects/WEB/boards/3?selectedIssue=WEB-1421&atlOrigin=eyJpIjoiYWJjZGVmIiwicCI6ImoifQ", "tracking": ["atlOrigin"]}
+{"url": "https://console.aws.amazon.com/ec2/home?region=eu-central-1#Instances:instanceState=running", "tracking": []}
+{"url": "https://portal.azure.com/?feature.customportal=false&l=nl.nl-nl#home", "tracking": []}
+{"url": "https://dash.cloudflare.com/0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d/example.com/dns/records?zoneTab=dns&recordsSearchSearch=mail", "tracking": []}
+{"url": "https://vercel.com/acme/web/deployments?environment=production&status=READY", "tracking": []}
+{"url": "https://example.com/wp-admin/post.php?post=1421&action=edit&_wpnonce=a1b2c3d4e5", "tracking": []}
+{"url": "https://example.com/?p=1421&preview=true&preview_id=1421&preview_nonce=0a1b2c3d4e", "tracking": []}
+{"url": "https://admin.example.com/admin/orders/order/?o=-3&q=jansen&status__exact=paid&created__gte=2026-12-01", "tracking": []}
+{"url": "https://grafana.example.com/d/abc123/node-exporter?orgId=1&from=now-6h&to=now&var-host=web-01&refresh=30s&viewPanel=12", "tracking": []}
+{"url": "https://ci.example.com/job/web/job/main/1421/console?page=last&lines=200", "tracking": []}
+{"url": "https://www.example-blog.com/post/fanless?mtm_campaign=winter&mtm_kwd=newsletter&mtm_source=email&mtm_medium=mail", "tracking": ["mtm_campaign", "mtm_kwd", "mtm_source", "mtm_medium"]}
+{"url": "https://shop.example.nl/sale?ck_subscriber_id=1234567890&utm_source=convertkit&size=m", "tracking": ["ck_subscriber_id", "utm_source"]}
+{"url": "https://www.example-news.nl/artikel/123?obOrigUrl=true&dicbo=v2-AbCdEfGhIjKlMn&tblci=GiAbCdEfGhIjKlMnOpQrStUvWx", "tracking": ["obOrigUrl", "dicbo", "tblci"]}
+{"url": "https://www.example-shop.fr/produit/42?cto_pld=AbCdEfGhIjKl&ScCid=0a1b2c3d-4e5f-6789-abcd-ef0123456789&rdt_cid=1234567890123456789", "tracking": ["cto_pld", "ScCid", "rdt_cid"]}
+{"url": "https://www.example-course.com/learn?qclid=0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d&vmcid=AbCd123&lesson=4", "tracking": ["qclid", "vmcid"]}
+{"url": "https://app.example-game.com/start?adj_t=1a2b3c&adj_campaign=winter&af_sub1=email&af_c_id=12345&pid=email_int&level=3", "tracking": ["adj_t", "adj_campaign", "af_sub1", "af_c_id", "pid"]}
+{"url": "https://www.example-retail.com/deals?irclickid=Wq0AbCdEfGhIjKlMnOp&irgwc=1&sharedid=acme&sort=discount", "tracking": ["irclickid", "irgwc", "sharedid"]}
+{"url": "https://www.example-travel.com/hotels?destination=Lisbon&arrival=2027-01-15&departure=2027-01-18&rooms=1&adults=2&currency=EUR", "tracking": []}
+{"url": "https://www.example-rail.de/buchung/start?S=Berlin+Hbf&Z=M%C3%BCnchen+Hbf&date=15.01.2027&time=08:00&class=2", "tracking": []}
+{"url": "https://maps.apple.com/?ll=52.3731,4.8922&q=Dam&z=16&t=m", "tracking": []}
+{"url": "https://www.windy.com/?52.370,4.890,8&overlay=wind&product=ecmwf", "tracking": []}
+{"url": "https://kayak.example.com/flights/AMS-LIS/2027-01-15?sort=bestflight_a&fs=stops=0&ucs=1a2b3c", "tracking": ["ucs"]}
+{"url": "https://github.com/login/oauth/authorize?client_id=Iv1.0a1b2c3d4e5f6a7b&redirect_uri=http%3A%2F%2Flocalhost%3A7878%2Fcallback&scope=repo%20read%3Auser&state=AbCdEf123&allow_signup=false", "tracking": []}
+{"url": "https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=0a1b2c3d-4e5f-6789-abcd-ef0123456789&response_type=code&redirect_uri=https%3A%2F%2Fapp.example.com%2Fauth&response_mode=query&scope=User.Read&prompt=select_account&login_hint=jan%40example.nl", "tracking": []}
+{"url": "https://app.example.com/auth/magic?email=jan%40example.nl&otp=482913&expires=1765400000&signature=0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b", "tracking": []}
+{"url": "https://media.example.cloudfront.net/video/master.m3u8?Policy=eyJTdGF0ZW1lbnQiOlt7IlJlc291cmNlIjoiaHR0cHM6Ly9t&Signature=AbCdEf~GhIjKl-MnOpQr&Key-Pair-Id=K2ABCDEFGHIJKL", "tracking": []}
+{"url": "https://example.sharepoint.com/:w:/r/sites/team/Shared%20Documents/plan.docx?d=w0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d&csf=1&web=1&e=AbC1dE", "tracking": ["e"]}
+{"url": "https://1drv.ms/x/s!AbCdEfGhIjKlMnOpQrStUvWxYz?e=Xy7Zw1", "tracking": ["e"]}
+{"url": "https://www.icloud.com/sharedalbum/#B0aGWZuqDGa5Wx3", "tracking": []}
+{"url": "https://wetransfer.com/downloads/0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d20261210/AbCdEf?t_exp=1765400000&t_lsid=0a1b2c3d-4e5f&t_network=email&t_s=download_link&t_ts=1765000000&utm_campaign=TRN_TDL_05", "tracking": ["t_exp", "t_lsid", "t_network", "t_s", "t_ts", "utm_campaign"]}
+{"url": "https://www.example-recipes.nl/recept/pasta-pesto?portions=4&unit=metric&print=1", "tracking": []}
+{"url": "https://www.example-forum.nl/topic/12345?page=3&highlight=thermals#post-998877", "tracking": []}
+{"url": "https://www.example-jobs.nl/vacatures?q=developer&location=Utrecht&radius=25&remote=true&sort=date&utm_source=indeed&utm_medium=organic&jobsource=indeed_feed", "tracking": ["utm_source", "utm_medium", "jobsource"]}
+{"url": "https://www.example-store.com/collections/sale?page=2&sort_by=price-ascending&filter.v.price.gte=10&_kx=AbCdEfGhIjKlMnOp.XyZ123", "tracking": ["_kx"]}
+{"url": "https://www.example-magazine.com/story/abc?guccounter=1&guce_referrer=aHR0cHM6Ly93d3cuZ29vZ2xlLmNvbS8&guce_referrer_sig=AQAAAAbCdEfGh", "tracking": ["guccounter", "guce_referrer", "guce_referrer_sig"]}
+{"url": "https://www.example-saas.io/webinar?pi_ad_id=12345&pi_campaign_id=678&lang=nl&session=2", "tracking": ["pi_ad_id", "pi_campaign_id"]}
+{"url": "https://www.example-app.com/download?platform=mac&arch=arm64&channel=beta&version=2.4.1", "tracking": []}
+{"url": "https://www.example-docs.dev/api/v3/reference?version=3.2&lang=python&section=auth#tokens", "tracking": []}
+{"url": "https://maps.example.org/route?from=52.0907,5.1214&to=52.3676,4.9041&mode=bike&avoid=highways", "tracking": []}
+{"url": "https://www.example-bank.com/pay?amount=12.50&currency=EUR&iban=NL91ABNA0417164300&description=Order+1421&reference=RF18539007547034", "tracking": []}
+{"url": "https://www.example-tickets.nl/event/9988?seat=R12-S4&tier=standing&qty=2&promo=WINTER10", "tracking": []}
+{"url": "https://www.example-video.com/embed/AbC123?autoplay=1&mute=1&start=30&end=90&controls=0&rel=0", "tracking": []}

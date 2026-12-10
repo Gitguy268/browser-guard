@@ -1,0 +1,29 @@
+Browser Guard
+Copyright 2026 Lucas Van De Weerd
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Base models
+  url_cleaner and injection_guard are fine-tunes of the Ettin encoders by the JHU CLSP group
+  (ModernBERT architecture), https://huggingface.co/jhu-clsp/ettin-encoder-32m and
+  https://huggingface.co/jhu-clsp/ettin-encoder-17m, MIT License.
+
+Data
+  data/raw is downloaded by fetch_sources.py and is not in git. The published dataset keeps a
+  source and licence field on every row:
+  - FineWeb-Edu (sample-10BT) and FineWeb-2 (nld_Latn), Hugging Face, ODC-By 1.0: web text used
+    as page carriers. Attribution: HuggingFaceFW/fineweb-edu, HuggingFaceFW/fineweb-2.
+  - deepset/prompt-injections, Apache License 2.0.
+  - Lakera/gandalf_ignore_instructions, MIT License.
+  - jackhhao/jailbreak-classification, Apache License 2.0.
+  Everything else (URLs, injection templates, hard negatives, the hand-written real-world
+  dev and test sets) was written for this project, Apache License 2.0.
+  Seed tracker names come from Archium's and Hillium's url-cleaner.json (same author).
+
+Libraries
+  guard.ts uses onnxruntime-node (MIT, Microsoft) and @huggingface/tokenizers (Apache-2.0).
+  Training uses PyTorch (BSD-3-Clause), Transformers and Datasets (Apache-2.0) and
+  ONNX / ONNX Runtime (Apache-2.0 / MIT).
+
+Brand and site names in the test URLs are there only as realistic examples. This project is
+not affiliated with any of them.

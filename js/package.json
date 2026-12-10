@@ -1,0 +1,16 @@
+{
+  "name": "browser-guard",
+  "version": "0.1.0",
+  "description": "guard.ts: local URL parameter cleaner and prompt-injection guard on onnxruntime-node",
+  "main": "guard.ts",
+  "scripts": {
+    "test": "node --test guard.test.ts"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "onnxruntime-node": "1.31.1"
+  },
+  "private": true
+}

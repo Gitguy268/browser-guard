@@ -1,0 +1,17 @@
+# weights, runs and generated data: published on Hugging Face, never in git
+models/
+runs/
+logs/
+data/raw/
+data/url_params.jsonl
+data/prompt_injection.jsonl
+.cache/
+.venv/
+js/node_modules/
+__pycache__/
+._*
+.DS_Store
+# hf/ holds upload copies; only the cards are tracked
+hf/**
+!hf/*/
+!hf/*/README.md
