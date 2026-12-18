@@ -5,6 +5,7 @@ logs/
 data/raw/
 data/url_params.jsonl
 data/prompt_injection.jsonl
+data/page_*
 .cache/
 .venv/
 js/node_modules/

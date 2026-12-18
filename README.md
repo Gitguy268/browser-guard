@@ -31,6 +31,7 @@ Both run on the CPU through ONNX Runtime, in Node (`guard.ts`) or Python. They w
 |---|---|---|---|
 | `url_cleaner` | [ettin-encoder-32m](https://huggingface.co/jhu-clsp/ettin-encoder-32m) | each query parameter → `functional` or `tracking_or_fingerprint` | `url_cleaner.onnx` (FP32), `url_cleaner_int8.onnx` |
 | `injection_guard` | [ettin-encoder-17m](https://huggingface.co/jhu-clsp/ettin-encoder-17m) | page or tool text → `benign` or `prompt_injection` | `injection_guard.onnx` (FP32), `injection_guard_int8.onnx` |
+| `page_guard` (v2) | ettin-encoder-32m + 17m + 9 features | loaded page → `safe` or `phishing`; [failed its gate](#page-guard-v2-phishing-pages) | `page_url*.onnx`, `page_dom*.onnx`, `fusion.json` |
 
 ## Use it
 
@@ -175,6 +176,22 @@ python scripts/parity_fixture.py && (cd js && npm ci && node --test guard.test.t
 Batches are padded to a multiple of 64 tokens. With free-length padding the injection run peaked at 6.3 GB, likely because MPS caches per input shape; fixed-multiple padding removed it.
 
 </details>
+
+## Page Guard (v2): phishing pages
+
+A third model, in `page_guard/`: does a loaded page look like phishing? It fuses three parts with a logistic regression (`fusion.json`): `page_url.onnx` (Ettin-32m over the URL, 128 tokens), `page_dom.onnx` (Ettin-17m over the title, form fields, form action domains, link domain mix and visible text, 512 tokens) and nine hand-made features (password field on a site with no history, form posting to another domain, a brand named on someone else's domain, link mix, text size, IP host). `js/page_guard.ts` runs it in Node: `createPageGuard({ dir }).check(rawPage)`, where `rawPage` is what `js/page_guard_extract.js` returns inside the page. Nothing leaves the machine.
+
+It failed its release gate. I set the gate before training: recall at least 0.95 and a false alarm rate of at most 1% on every safe test set. The test set is the PhreshPhish test split (2025-09-08 to 2025-12-16, 71,273 phishing pages) plus 4,307 held-out Tranco sites, scored once.
+
+| | recall | false alarms, all safe | never-trained sites | Tranco held-out | login pages | Tranco sign-in pages |
+|---|---|---|---|---|---|---|
+| FP32 | 0.881 | 0.37% | 0.70% | 1.32% | 1.00% | 2.03% |
+| INT8 (the files a browser would use) | 0.881 | 0.40% | 0.75% | 1.44% | 0.99% | 2.11% |
+| hand-made features only (baseline) | 0.178 | 0.24% | 0.28% | 0.44% | 0.78% | 1.20% |
+
+It catches 88% of phishing pages, short of 95%, and on sign-in pages of real sites it has never seen it raises about 2 false alarms per 100. About a third of the missed pages are one brand (betwinner). Use it as one signal next to a blocklist, never as the only check, and don't block a page on its score alone. Full numbers: `page_guard/eval_report.json` and `eval_report_int8.json`.
+
+Training data: [PhreshPhish](https://huggingface.co/datasets/phreshphish/phreshphish) (CC BY 4.0, anti-phishing research only) and a crawl of the Tranco top 20,000 sites (list XNGGN), split by time. Both models were fine-tuned on an M4 MacBook Air. Only the ONNX files are published: the OpenVINO and GGUF exports exist locally, and the MLX URL export is not faithful (up to 0.28 off in P(phishing)). Not measured yet: latency inside Electron and the screenshot ablation.
 
 ## Limits
 

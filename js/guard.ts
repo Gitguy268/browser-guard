@@ -35,7 +35,7 @@ export interface Passage {
   score: number; // probability of prompt_injection
 }
 
-interface Model {
+export interface Model {
   session: ort.InferenceSession;
   tokenizer: Tokenizer;
   cls: number;
@@ -44,14 +44,14 @@ interface Model {
   threshold: number;
 }
 
-async function loadModel(dir: string, name: string, opts: GuardOptions, fallback: number): Promise<Model> {
+export async function loadModel(dir: string, name: string, opts: GuardOptions, fallback: number, stem = name): Promise<Model> {
   const read = (f: string) => JSON.parse(readFileSync(join(dir, name, f), "utf8"));
   const tokenizer = new Tokenizer(read("tokenizer.json"), read("tokenizer_config.json"));
   let threshold = fallback;
   try {
     threshold = read("guard.json").strict_threshold ?? fallback;
   } catch {}
-  const file = join(dir, name, opts.int8 ? `${name}_int8.onnx` : `${name}.onnx`);
+  const file = join(dir, name, opts.int8 ? `${stem}_int8.onnx` : `${stem}.onnx`);
   const session = await ort.InferenceSession.create(file, {
     executionProviders: ["cpu"],
     intraOpNumThreads: opts.threads ?? 4,
@@ -61,10 +61,15 @@ async function loadModel(dir: string, name: string, opts: GuardOptions, fallback
   return { session, tokenizer, cls: id("[CLS]"), sep: id("[SEP]"), pad: id("[PAD]"), threshold };
 }
 
-const ids = (m: Model, text: string): number[] => Array.from(m.tokenizer.encode(text, { add_special_tokens: false }).ids as number[]);
+export const ids = (m: Model, text: string): number[] => Array.from(m.tokenizer.encode(text, { add_special_tokens: false }).ids as number[]);
 
 // Probability of class 1 for each id list, in one padded batch.
 async function run(m: Model, batch: number[][]): Promise<number[]> {
+  return (await margins(m, batch)).map((z) => 1 / (1 + Math.exp(-z)));
+}
+
+// logit(class 1) - logit(class 0) for each id list, in one padded batch.
+export async function margins(m: Model, batch: number[][]): Promise<number[]> {
   if (!batch.length) return [];
   const len = Math.max(...batch.map((b) => b.length));
   const input = new BigInt64Array(batch.length * len).fill(BigInt(m.pad));
@@ -81,7 +86,7 @@ async function run(m: Model, batch: number[][]): Promise<number[]> {
     attention_mask: new ort.Tensor("int64", mask, dims),
   });
   const logits = out.logits.data as Float32Array;
-  return batch.map((_, i) => 1 / (1 + Math.exp(logits[i * 2] - logits[i * 2 + 1])));
+  return batch.map((_, i) => logits[i * 2 + 1] - logits[i * 2]);
 }
 
 // [CLS] "[URL] <url>" " [PARAM] k=v" [SEP]; only the URL part is cut, so the pair always survives.

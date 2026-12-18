@@ -4,13 +4,18 @@
   "description": "guard.ts: local URL parameter cleaner and prompt-injection guard on onnxruntime-node",
   "main": "guard.ts",
   "scripts": {
-    "test": "node --test guard.test.ts"
+    "test": "node --test guard.test.ts",
+    "parity": "node page_parity.mjs"
   },
   "license": "Apache-2.0",
   "type": "module",
   "dependencies": {
     "@huggingface/tokenizers": "0.2.0",
-    "onnxruntime-node": "1.31.1"
+    "onnxruntime-node": "1.31.1",
+    "tldts": "7.6.9"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
 }

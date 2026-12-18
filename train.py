@@ -13,8 +13,11 @@ from transformers import (AutoModelForSequenceClassification, AutoTokenizer, Dat
                           Trainer, TrainerCallback, TrainingArguments)
 
 ROOT = Path(__file__).parent
-FILES = {"url": "data/url_params.jsonl", "injection": "data/prompt_injection.jsonl"}
-LABELS = {"url": ["functional", "tracking_or_fingerprint"], "injection": ["benign", "prompt_injection"]}
+FILES = {"url": "data/url_params.jsonl", "injection": "data/prompt_injection.jsonl",
+         "page_url": "data/page_url.jsonl", "page_dom": "data/page_dom.jsonl"}
+LABELS = {"url": ["functional", "tracking_or_fingerprint"], "injection": ["benign", "prompt_injection"],
+          "page_url": ["safe", "phishing"], "page_dom": ["safe", "phishing"]}
+URL_CHARS = 400  # page_url: page_guard.ts cuts the URL the same way
 
 
 def url_ids(tok, text, max_len):
@@ -26,13 +29,28 @@ def url_ids(tok, text, max_len):
     return [tok.cls_token_id] + a + b + [tok.sep_token_id]
 
 
+def page_url_ids(tok, url, max_len):
+    """[CLS] "[URL] <url>" [SEP], cut at the end so the host always survives. page_guard.ts encode.url."""
+    return [tok.cls_token_id] + tok("[URL] " + url[:URL_CHARS], add_special_tokens=False)["input_ids"][: max_len - 2] + [tok.sep_token_id]
+
+
+def dom_ids(tok, head, text, max_len):
+    """[CLS] head text [SEP]: head (title, forms, actions, links) gets at most half, only the text is cut.
+    page_guard.ts encode.dom."""
+    h = tok(head, add_special_tokens=False)["input_ids"][: max_len // 2]
+    t = tok(text, add_special_tokens=False)["input_ids"][: max_len - 2 - len(h)]
+    return [tok.cls_token_id] + h + t + [tok.sep_token_id]
+
+
 def metrics(pred):
     p = pred.predictions.argmax(-1)
     y = pred.label_ids
     tp, fp, fn = int(((p == 1) & (y == 1)).sum()), int(((p == 1) & (y == 0)).sum()), int(((p == 0) & (y == 1)).sum())
     prec, rec = tp / max(tp + fp, 1), tp / max(tp + fn, 1)
+    z = pred.predictions[:, 1] - pred.predictions[:, 0]
+    thr = np.quantile(z[y == 0], 0.99) if (y == 0).any() else 0.0  # the score only 1% of safe val rows exceed
     return {"accuracy": float((p == y).mean()), "precision": prec, "recall": rec, "f1": 2 * prec * rec / max(prec + rec, 1e-9),
-            "false_positive_rate": fp / max(int((y == 0).sum()), 1)}
+            "false_positive_rate": fp / max(int((y == 0).sum()), 1), "recall_at_1fpr": float((z[y == 1] > thr).mean())}
 
 
 class Memory(TrainerCallback):
@@ -61,14 +79,23 @@ def main():
     ap.add_argument("--precision", choices=["bf16", "fp16", "fp32"], default="bf16")
     ap.add_argument("--save-steps", type=int, default=250)
     ap.add_argument("--resume", action="store_true", help="continue from the newest checkpoint in --out")
+    ap.add_argument("--data", default=None, help="jsonl to train on instead of the task's default file")
+    ap.add_argument("--num-proc", type=int, default=None, help="tokenizer processes for the page tasks")
+    ap.add_argument("--workers", type=int, default=0, help="dataloader workers")
     a = ap.parse_args()
     out = Path(a.out or ROOT / "runs" / a.task)
     labels = LABELS[a.task]
 
     tok = AutoTokenizer.from_pretrained(a.model)
-    ds = load_dataset("json", data_files=str(ROOT / FILES[a.task]), split="train")
+    ds = load_dataset("json", data_files=a.data or str(ROOT / FILES[a.task]), split="train")
     if a.task == "url":
         ds = ds.map(lambda r: {"input_ids": url_ids(tok, r["text"], a.max_length)}).map(lambda r: {"attention_mask": [1] * len(r["input_ids"])})
+    elif a.task == "page_url":
+        ds = ds.map(lambda r: {"input_ids": page_url_ids(tok, r["text"], a.max_length)}, num_proc=a.num_proc)
+        ds = ds.map(lambda r: {"attention_mask": [1] * len(r["input_ids"])}, num_proc=a.num_proc)
+    elif a.task == "page_dom":
+        ds = ds.map(lambda r: {"input_ids": dom_ids(tok, r["head"], r["text"], a.max_length)}, num_proc=a.num_proc)
+        ds = ds.map(lambda r: {"attention_mask": [1] * len(r["input_ids"])}, num_proc=a.num_proc)
     else:
         ds = ds.map(lambda b: tok(b["text"], truncation=True, max_length=a.max_length), batched=True)
     long = sum(len(x) >= a.max_length for x in ds["input_ids"])
@@ -86,8 +113,10 @@ def main():
         per_device_train_batch_size=a.batch, per_device_eval_batch_size=a.batch * 2, gradient_accumulation_steps=a.grad_accum,
         bf16=a.precision == "bf16", fp16=a.precision == "fp16", use_cpu=a.device == "cpu",
         eval_strategy="steps", eval_steps=a.save_steps, save_strategy="steps", save_steps=a.save_steps, save_total_limit=3,
-        load_best_model_at_end=True, metric_for_best_model="f1", logging_steps=50, report_to="none",
-        dataloader_num_workers=0, seed=0)
+        load_best_model_at_end=True, metric_for_best_model="recall_at_1fpr" if a.task.startswith("page_") else "f1", logging_steps=50, report_to="none",
+        dataloader_num_workers=a.workers, seed=0)
+    if a.device != "mps":
+        Memory.on_log = TrainerCallback.on_log  # the MPS memory probe means nothing elsewhere
     mem = Memory()
     trainer = Trainer(model=model, args=args, train_dataset=train, eval_dataset=val, processing_class=tok,
                       data_collator=DataCollatorWithPadding(tok, pad_to_multiple_of=64), compute_metrics=metrics, callbacks=[mem])

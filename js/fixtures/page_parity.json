@@ -1,0 +1,224 @@
+[
+ {
+  "name": "bank-real",
+  "url": "https://www.ing.nl/particulier/inloggen",
+  "html": "<!-- url: https://www.ing.nl/particulier/inloggen -->\n<!doctype html><html lang=\"nl\"><head><meta charset=\"utf-8\"><title>Inloggen | ING</title></head><body>\n<nav><a href=\"/\">Home</a><a href=\"/particulier/betalen\">Betalen</a><a href=\"https://www.ing.com/about\">Over ING</a><a href=\"https://twitter.com/ingnl\">X</a></nav>\n<main><h1>Inloggen Mijn ING</h1><form action=\"/api/login\" id=\"login\"><label>Gebruikersnaam <input id=\"username\" type=\"text\"></label>\n<label>Wachtwoord <input id=\"password\" type=\"password\"></label><input type=\"submit\" value=\"Inloggen\"></form>\n<p>Ga nooit in op een e-mail of sms waarin je gevraagd wordt je inloggegevens te delen. Ünïcödé — 日本語のテキスト 😀 emoji.</p></main>\n<footer><a href=\"https://www.ing.nl/privacy\">Privacy</a><a href=\"#top\">Naar boven</a></footer></body></html>\n",
+  "raw": {
+   "url": "https://www.ing.nl/particulier/inloggen",
+   "title": "Inloggen | ING",
+   "text": "Home Betalen Over ING X Inloggen Mijn ING Gebruikersnaam Wachtwoord Ga nooit in op een e-mail of sms waarin je gevraagd wordt je inloggegevens te delen. Ünïcödé — 日本語のテキスト 😀 emoji. Privacy Naar boven",
+   "text_len": 199,
+   "fields": [
+    [
+     "text",
+     "username"
+    ],
+    [
+     "password",
+     "password"
+    ]
+   ],
+   "actions": [
+    "/api/login"
+   ],
+   "hosts": {
+    "www.ing.nl": 3,
+    "www.ing.com": 1,
+    "twitter.com": 1
+   },
+   "null_links": 1
+  },
+  "summary": {
+   "domain": "ing.nl",
+   "dom_head": "[TITLE] Inloggen | ING [FORMS] text:username password:password [ACTIONS] same [LINKS] same 3 ext 2 null 1 ing.com twitter.com",
+   "dom_text": " [TEXT] Home Betalen Over ING X Inloggen Mijn ING Gebruikersnaam Wachtwoord Ga nooit in op een e-mail of sms waarin je gevraagd wordt je inloggegevens te delen. Ünïcödé — 日本語のテキスト 😀 emoji. Privacy Naar boven",
+   "features": [
+    1,
+    0,
+    0,
+    0.33333,
+    0.16667,
+    0.32432,
+    0.5887,
+    0,
+    0.3662
+   ]
+  }
+ },
+ {
+  "name": "login-offsite",
+  "url": "https://secure-paypa1.account-verify.example.net/signin?id=8f2c",
+  "html": "<!-- url: https://secure-paypa1.account-verify.example.net/signin?id=8f2c -->\n<!doctype html><html><head><title>  PayPal:\n Log in to your account </title><style>.x{display:none}</style><script>var a=\"<a href=x>\";</script></head>\n<body><div id=\"hdr\"><svg><title>logo</title></svg><img alt=\"PayPal\"> Welcome back</div>\n<form action=\"https://collect.drop-box.example/p.php\" method=\"post\">\n<input type=\"email\" placeholder=\"Email or mobile number\"><input type=\"password\" name=\"login_password\" autocomplete=\"current-password\">\n<input type=\"hidden\" name=\"csrf\" value=\"1\"><input type=\"checkbox\" name=\"remember\"><select name=\"country\"><option>NL</option></select>\n<button type=\"submit\">Log In</button></form>\n<p hidden>Hidden paragraph</p><p aria-hidden=\"true\">aria hidden</p><span style=\"visibility: hidden\">vis hidden</span>\n<a href=\"#\">Forgot password?</a> <a href=\"javascript:void(0)\">Sign up</a> <a href=\"https://www.paypal.com/us/webapps/mpp/ua/privacy-full\">Privacy</a>\n<a href=\"https://www.paypal.com/us/legalhub\">Legal</a> <a href=\"mailto:a@b.c\">mail</a> <a href=\"/help\">Help</a>\n<!-- a comment --> tail after comment &amp; entity&nbsp;nbsp</body></html>\n",
+  "raw": {
+   "url": "https://secure-paypa1.account-verify.example.net/signin?id=8f2c",
+   "title": "PayPal: Log in to your account",
+   "text": "Welcome back Log In Forgot password? Sign up Privacy Legal mail Help tail after comment & entity nbsp",
+   "text_len": 101,
+   "fields": [
+    [
+     "email",
+     "email or mobile number"
+    ],
+    [
+     "password",
+     "login password"
+    ],
+    [
+     "select",
+     "country"
+    ]
+   ],
+   "actions": [
+    "https://collect.drop-box.example/p.php"
+   ],
+   "hosts": {
+    "www.paypal.com": 2,
+    "secure-paypa1.account-verify.example.net": 1
+   },
+   "null_links": 2
+  },
+  "summary": {
+   "domain": "example.net",
+   "dom_head": "[TITLE] PayPal: Log in to your account [FORMS] email:email or mobile number password:login password select:country [ACTIONS] drop-box.example [LINKS] same 1 ext 2 null 2 paypal.com",
+   "dom_text": " [TEXT] Welcome back Log In Forgot password? Sign up Privacy Legal mail Help tail after comment & entity nbsp",
+   "features": [
+    1,
+    1,
+    1,
+    0.4,
+    0.4,
+    0.29863,
+    0.51389,
+    0,
+    0.4621
+   ]
+  }
+ },
+ {
+  "name": "plain-article",
+  "url": "http://192.168.10.20:8080/blog/how-to-spot-phishing?ref=nav",
+  "html": "<!-- url: http://192.168.10.20:8080/blog/how-to-spot-phishing?ref=nav -->\n<html><head><title>How to spot a fake Microsoft or Apple login page</title></head><body>\n<article><h1>How to spot a fake login page</h1><p>Phishing pages copy the look of <b>Micro</b>soft, Apple and banks.\nCheck the address bar: the domain should be <code>microsoft.com</code>.</p>\n<template><p>template text</p></template><noscript>Enable JS</noscript><iframe src=\"https://ads.example/x\"></iframe>\n<p style=\"DISPLAY:NONE\">upper-case hidden</p><textarea>textarea text</textarea></article>\n<a href=\"//cdn.other.example/x\">protocol-relative</a> <a href=\"relative/page\">rel</a> <a href=\"\">empty</a> <a>no href</a> <a href=\"tel:123\">tel</a>\n</body></html>\n",
+  "raw": {
+   "url": "http://192.168.10.20:8080/blog/how-to-spot-phishing?ref=nav",
+   "title": "How to spot a fake Microsoft or Apple login page",
+   "text": "How to spot a fake login page Phishing pages copy the look of Micro soft, Apple and banks. Check the address bar: the domain should be microsoft.com . protocol-relative rel empty no href tel",
+   "text_len": 190,
+   "fields": [
+    [
+     "textarea",
+     ""
+    ]
+   ],
+   "actions": [],
+   "hosts": {
+    "cdn.other.example": 1,
+    "192.168.10.20": 1
+   },
+   "null_links": 1
+  },
+  "summary": {
+   "domain": "192.168.10.20",
+   "dom_head": "[TITLE] How to spot a fake Microsoft or Apple login page [FORMS] textarea [ACTIONS] none [LINKS] same 1 ext 1 null 1 other.example",
+   "dom_text": " [TEXT] How to spot a fake login page Phishing pages copy the look of Micro soft, Apple and banks. Check the address bar: the domain should be microsoft.com . protocol-relative rel empty no href tel",
+   "features": [
+    0,
+    0,
+    1,
+    0.33333,
+    0.33333,
+    0.23105,
+    0.58359,
+    1,
+    0.23105
+   ]
+  }
+ },
+ {
+  "name": "sso-offsite",
+  "url": "https://app.notion-like.example.org/login",
+  "html": "<!-- url: https://app.notion-like.example.org/login -->\n<!doctype html><html><head><title>Sign in · Workspace</title></head><body>\n<h2>Sign in to Workspace</h2><form action=\"https://login.microsoftonline.com/common/oauth2/v2.0/authorize\" method=\"get\"><button>Continue with Microsoft</button></form>\n<form action=\"https://accounts.google.com/o/oauth2/v2/auth\"><button>Continue with Google</button></form>\n<form><input type=\"email\" aria-label=\"Work email\"><input type=\"submit\"></form>\n<a href=\"https://docs.example.org/sso\">SSO docs</a><a href=\"https://status.example.org\">Status</a><a href=\"https://cdn.example.org/a\">a</a></body></html>\n",
+  "raw": {
+   "url": "https://app.notion-like.example.org/login",
+   "title": "Sign in · Workspace",
+   "text": "Sign in to Workspace Continue with Microsoft Continue with Google SSO docs Status a",
+   "text_len": 83,
+   "fields": [
+    [
+     "email",
+     "work email"
+    ]
+   ],
+   "actions": [
+    "https://login.microsoftonline.com/common/oauth2/v2.0/authorize",
+    "https://accounts.google.com/o/oauth2/v2/auth",
+    ""
+   ],
+   "hosts": {
+    "docs.example.org": 1,
+    "status.example.org": 1,
+    "cdn.example.org": 1
+   },
+   "null_links": 0
+  },
+  "summary": {
+   "domain": "example.org",
+   "dom_head": "[TITLE] Sign in · Workspace [FORMS] email:work email [ACTIONS] microsoftonline.com google.com same [LINKS] same 3 ext 0 null 0",
+   "dom_text": " [TEXT] Sign in to Workspace Continue with Microsoft Continue with Google SSO docs Status a",
+   "features": [
+    0,
+    1,
+    1,
+    0.0,
+    0.0,
+    0.23105,
+    0.49231,
+    0,
+    0.23105
+   ]
+  }
+ },
+ {
+  "name": "unicode-host",
+  "url": "https://www.pаypal.com.secure-login.xn--80ak6aa92e.com/",
+  "html": "<!-- url: https://www.pаypal.com.secure-login.xn--80ak6aa92e.com/ -->\n<html><head><title>Аккаунт PayPal</title></head><body><p>Войти в PayPal</p><form action=\"https://münchen.de/x\"><input type=\"tel\" placeholder=\"+7 (999)\"><input type=\"password\"></form>\n<a href=\"https://bücher.example/ü\">idn link</a><a href=\"https://BÜCHER.example/\">upper idn</a></body></html>\n",
+  "raw": {
+   "url": "https://www.xn--pypal-4ve.com.secure-login.xn--80ak6aa92e.com/",
+   "title": "Аккаунт PayPal",
+   "text": "Войти в PayPal idn link upper idn",
+   "text_len": 33,
+   "fields": [
+    [
+     "tel",
+     "7 999"
+    ],
+    [
+     "password",
+     ""
+    ]
+   ],
+   "actions": [
+    "https://münchen.de/x"
+   ],
+   "hosts": {
+    "xn--bcher-kva.example": 2
+   },
+   "null_links": 0
+  },
+  "summary": {
+   "domain": "xn--80ak6aa92e.com",
+   "dom_head": "[TITLE] Аккаунт PayPal [FORMS] tel:7 999 password [ACTIONS] xn--mnchen-3ya.de [LINKS] same 0 ext 2 null 0 xn--bcher-kva.example",
+   "dom_text": " [TEXT] Войти в PayPal idn link upper idn",
+   "features": [
+    1,
+    1,
+    1,
+    1.0,
+    0.0,
+    0.1831,
+    0.39182,
+    0,
+    0.3662
+   ]
+  }
+ }
+]

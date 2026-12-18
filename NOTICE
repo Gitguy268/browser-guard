@@ -6,7 +6,8 @@ Licensed under the Apache License, Version 2.0 (see LICENSE).
 Base models
   url_cleaner and injection_guard are fine-tunes of the Ettin encoders by the JHU CLSP group
   (ModernBERT architecture), https://huggingface.co/jhu-clsp/ettin-encoder-32m and
-  https://huggingface.co/jhu-clsp/ettin-encoder-17m, MIT License.
+  https://huggingface.co/jhu-clsp/ettin-encoder-17m, MIT License. Page Guard's page_url and
+  page_dom models are fine-tunes of the same two encoders.
 
 Data
   data/raw is downloaded by fetch_sources.py and is not in git. The published dataset keeps a
@@ -22,8 +23,27 @@ Data
   FineWeb text under ODC-By 1.0.
   Seed tracker names come from Archium's and Hillium's url-cleaner.json (same author).
 
+Page Guard data (page_guard/)
+  - PhreshPhish (phreshphish/phreshphish on Hugging Face), CC BY 4.0. Its card asks that it be used
+    for anti-phishing research only; Page Guard is an anti-phishing model and passes that request on.
+    Page Guard is trained and tested on it. The published rows keep URL, label, date, brand target,
+    extracted features and visible text; no HTML.
+  - Tranco list XNGGN (https://tranco-list.eu/list/XNGGN), the top 20,000 sites, crawled with
+    scrapefire (homepage plus one link to the sign-in page). Tranco merges several rankings, some
+    under CC BY-NC 4.0 and CC BY-SA 4.0, so no rank is published or used as a feature. The page
+    text belongs to each site and is not published; the rows keep URL, label and features.
+  - PhiUSIIL (UCI, CC BY 4.0) was tried for the URL model and left out (worse on dev).
+  - PhishTank and OpenPhish were not used: PhishTank's data terms are unclear (its site names
+    CC BY-SA 2.5) and OpenPhish's community feed is for non-commercial use.
+  Email addresses in URLs and text, plain or base64, are replaced with user@example.com.
+  js/page_guard_brands.json maps brand names to their own domains; the names are trademarks of
+  their owners and are used only to spot pages that name a brand on someone else's domain.
+
 Libraries
   guard.ts uses onnxruntime-node (MIT, Microsoft) and @huggingface/tokenizers (Apache-2.0).
+  page_guard.ts uses tldts (MIT, Rémi Berson); page_guard/extract.py uses tldextract (BSD-3-Clause)
+  and lxml (BSD-3-Clause). The parity and screenshot scripts use playwright-core (Apache-2.0).
+  The screenshot ablation uses CLIP ViT-B/32 (openai/clip-vit-base-patch32, MIT) for evaluation only.
   Training uses PyTorch (BSD-3-Clause), Transformers and Datasets (Apache-2.0) and
   ONNX / ONNX Runtime (Apache-2.0 / MIT).
 

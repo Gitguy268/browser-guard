@@ -1,0 +1,442 @@
+{
+ "_comment": "Often-phished brands → their own registrable domains. A brand named in the title or the first 300 characters of text on any other domain sets brand_mismatch. A domain whose label equals the brand key also counts as the brand's own. Shared by extract.py and page_guard.ts.",
+ "paypal": [
+  "paypal.com",
+  "paypal.me",
+  "paypalobjects.com"
+ ],
+ "microsoft": [
+  "microsoft.com",
+  "microsoftonline.com",
+  "live.com",
+  "office.com",
+  "office365.com",
+  "outlook.com",
+  "sharepoint.com",
+  "onedrive.com",
+  "msn.com",
+  "bing.com",
+  "azure.com",
+  "windows.net",
+  "xbox.com",
+  "skype.com",
+  "microsoft365.com",
+  "cloud.microsoft"
+ ],
+ "office 365": [
+  "office.com",
+  "office365.com",
+  "microsoft.com",
+  "microsoftonline.com",
+  "microsoft365.com",
+  "live.com",
+  "cloud.microsoft"
+ ],
+ "outlook": [
+  "outlook.com",
+  "live.com",
+  "office.com",
+  "microsoft.com",
+  "office365.com",
+  "cloud.microsoft"
+ ],
+ "onedrive": [
+  "onedrive.com",
+  "live.com",
+  "microsoft.com",
+  "sharepoint.com"
+ ],
+ "sharepoint": [
+  "sharepoint.com",
+  "microsoft.com",
+  "office.com"
+ ],
+ "google": [
+  "google.com",
+  "gmail.com",
+  "youtube.com",
+  "googleusercontent.com",
+  "gstatic.com",
+  "googleapis.com",
+  "withgoogle.com",
+  "google.co.uk",
+  "google.de",
+  "google.nl",
+  "google.fr",
+  "google.co.jp",
+  "blogger.com"
+ ],
+ "gmail": [
+  "gmail.com",
+  "google.com"
+ ],
+ "apple": [
+  "apple.com",
+  "icloud.com",
+  "apple.co"
+ ],
+ "icloud": [
+  "icloud.com",
+  "apple.com"
+ ],
+ "amazon": [
+  "amazon.com",
+  "amazon.co.uk",
+  "amazon.de",
+  "amazon.nl",
+  "amazon.fr",
+  "amazon.co.jp",
+  "amazon.ca",
+  "amazon.in",
+  "amazon.it",
+  "amazon.es",
+  "amazonaws.com",
+  "aws.amazon.com",
+  "primevideo.com"
+ ],
+ "facebook": [
+  "facebook.com",
+  "fb.com",
+  "meta.com",
+  "messenger.com",
+  "facebookmail.com"
+ ],
+ "instagram": [
+  "instagram.com",
+  "facebook.com",
+  "meta.com"
+ ],
+ "whatsapp": [
+  "whatsapp.com",
+  "whatsapp.net",
+  "facebook.com",
+  "meta.com"
+ ],
+ "netflix": [
+  "netflix.com"
+ ],
+ "dhl": [
+  "dhl.com",
+  "dhl.de",
+  "dhl.nl",
+  "dhl.co.uk",
+  "dhlparcel.nl",
+  "dhlparcel.co.uk"
+ ],
+ "fedex": [
+  "fedex.com"
+ ],
+ "ups my choice": [
+  "ups.com"
+ ],
+ "usps": [
+  "usps.com"
+ ],
+ "postnl": [
+  "postnl.nl"
+ ],
+ "royal mail": [
+  "royalmail.com"
+ ],
+ "dpd": [
+  "dpd.com",
+  "dpd.co.uk",
+  "dpd.de",
+  "dpd.nl"
+ ],
+ "chase bank": [
+  "chase.com",
+  "jpmorganchase.com",
+  "jpmorgan.com"
+ ],
+ "wells fargo": [
+  "wellsfargo.com"
+ ],
+ "bank of america": [
+  "bankofamerica.com",
+  "bofa.com"
+ ],
+ "citibank": [
+  "citi.com",
+  "citibank.com"
+ ],
+ "hsbc": [
+  "hsbc.com",
+  "hsbc.co.uk",
+  "hsbc.com.hk"
+ ],
+ "barclays": [
+  "barclays.co.uk",
+  "barclays.com"
+ ],
+ "santander": [
+  "santander.co.uk",
+  "santander.com",
+  "santander.es",
+  "santander.de",
+  "santanderbank.com"
+ ],
+ "ing bank": [
+  "ing.nl",
+  "ing.com",
+  "ing.de",
+  "ing.be"
+ ],
+ "rabobank": [
+  "rabobank.nl",
+  "rabobank.com"
+ ],
+ "abn amro": [
+  "abnamro.nl",
+  "abnamro.com"
+ ],
+ "american express": [
+  "americanexpress.com",
+  "aexp.com"
+ ],
+ "amex": [
+  "americanexpress.com",
+  "aexp.com"
+ ],
+ "capital one": [
+  "capitalone.com"
+ ],
+ "coinbase": [
+  "coinbase.com"
+ ],
+ "binance": [
+  "binance.com",
+  "binance.us"
+ ],
+ "metamask": [
+  "metamask.io"
+ ],
+ "trezor": [
+  "trezor.io"
+ ],
+ "ledger live": [
+  "ledger.com"
+ ],
+ "kraken": [
+  "kraken.com"
+ ],
+ "dropbox": [
+  "dropbox.com",
+  "dropboxusercontent.com"
+ ],
+ "docusign": [
+  "docusign.com",
+  "docusign.net"
+ ],
+ "adobe": [
+  "adobe.com",
+  "adobelogin.com",
+  "adobesign.com"
+ ],
+ "linkedin": [
+  "linkedin.com",
+  "licdn.com"
+ ],
+ "twitter": [
+  "twitter.com",
+  "x.com"
+ ],
+ "steam community": [
+  "steampowered.com",
+  "steamcommunity.com"
+ ],
+ "roblox": [
+  "roblox.com"
+ ],
+ "discord": [
+  "discord.com",
+  "discord.gg",
+  "discordapp.com"
+ ],
+ "telegram": [
+  "telegram.org",
+  "t.me",
+  "telegram.me"
+ ],
+ "yahoo": [
+  "yahoo.com",
+  "yahoo.co.jp",
+  "aol.com"
+ ],
+ "aol": [
+  "aol.com",
+  "yahoo.com"
+ ],
+ "at&t": [
+  "att.com",
+  "att.net"
+ ],
+ "verizon": [
+  "verizon.com",
+  "verizonwireless.com"
+ ],
+ "t-mobile": [
+  "t-mobile.com"
+ ],
+ "vodafone": [
+  "vodafone.com",
+  "vodafone.co.uk",
+  "vodafone.de",
+  "vodafone.nl"
+ ],
+ "orange mail": [
+  "orange.fr",
+  "orange.com"
+ ],
+ "booking.com": [
+  "booking.com"
+ ],
+ "airbnb": [
+  "airbnb.com"
+ ],
+ "ebay": [
+  "ebay.com",
+  "ebay.co.uk",
+  "ebay.de",
+  "ebay.nl"
+ ],
+ "walmart": [
+  "walmart.com"
+ ],
+ "costco": [
+  "costco.com"
+ ],
+ "internal revenue service": [
+  "irs.gov"
+ ],
+ "hmrc": [
+  "gov.uk"
+ ],
+ "naver": [
+  "naver.com"
+ ],
+ "rakuten": [
+  "rakuten.co.jp",
+  "rakuten.com"
+ ],
+ "mercari": [
+  "mercari.com",
+  "jp.mercari.com"
+ ],
+ "aeon card": [
+  "aeon.co.jp",
+  "aeon.com"
+ ],
+ "smbc": [
+  "smbc.co.jp",
+  "smbc-card.com"
+ ],
+ "mufg": [
+  "mufg.jp",
+  "bk.mufg.jp"
+ ],
+ "robinhood": [
+  "robinhood.com"
+ ],
+ "venmo": [
+  "venmo.com"
+ ],
+ "cash app": [
+  "cash.app",
+  "squareup.com"
+ ],
+ "zelle": [
+  "zellepay.com"
+ ],
+ "stripe": [
+  "stripe.com"
+ ],
+ "shopify": [
+  "shopify.com",
+  "myshopify.com"
+ ],
+ "zimbra": [
+  "zimbra.com"
+ ],
+ "godaddy": [
+  "godaddy.com",
+  "secureserver.net"
+ ],
+ "ionos": [
+  "ionos.com",
+  "ionos.de",
+  "ionos.co.uk"
+ ],
+ "okta": [
+  "okta.com",
+  "oktacdn.com"
+ ],
+ "salesforce": [
+  "salesforce.com",
+  "force.com"
+ ],
+ "zoom meeting": [
+  "zoom.us",
+  "zoom.com"
+ ],
+ "spotify": [
+  "spotify.com"
+ ],
+ "disney+": [
+  "disneyplus.com"
+ ],
+ "allegro": [
+  "allegro.pl"
+ ],
+ "mbank": [
+  "mbank.pl"
+ ],
+ "itau": [
+  "itau.com.br"
+ ],
+ "bradesco": [
+  "bradesco.com.br"
+ ],
+ "mercado libre": [
+  "mercadolibre.com",
+  "mercadolivre.com.br"
+ ],
+ "correos": [
+  "correos.es"
+ ],
+ "la poste": [
+  "laposte.fr",
+  "laposte.net"
+ ],
+ "ameli": [
+  "ameli.fr"
+ ],
+ "betwinner": [
+  "betwinner.com"
+ ],
+ "1xbet": [
+  "1xbet.com"
+ ],
+ "uniswap": [
+  "uniswap.org",
+  "app.uniswap.org"
+ ],
+ "opensea": [
+  "opensea.io"
+ ],
+ "trust wallet": [
+  "trustwallet.com"
+ ],
+ "phantom wallet": [
+  "phantom.app",
+  "phantom.com"
+ ],
+ "e-zpass": [
+  "e-zpassny.com",
+  "ezpassnj.com",
+  "e-zpassiag.com"
+ ],
+ "sunpass": [
+  "sunpass.com"
+ ]
+}
