@@ -16,3 +16,4 @@ __pycache__/
 hf/**
 !hf/*/
 !hf/*/README.md
+injection_v2/kaggle/job/

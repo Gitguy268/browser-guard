@@ -127,3 +127,12 @@ Other INT8 inputs (recall / worst safe set): url_only 0.916 / 0.0248, dom_only 0
 About a third of the missed pages (32%) are one brand (betwinner, 2,702 of about 8,470). Do not tune on this test set.
 
 Not run: shots, bench, the Archium and Hillium PRs, publish.
+
+## Injection guard v2
+
+2026-12-25, for injection-firewall. Trained on a Kaggle T4 (`injection_v2/kaggle/build.py`, 52 min for 5 epochs) on BrowseSafe-Bench plus the v1 rows.
+
+- Gate, set before training: BrowseSafe test recall >= 0.85 (got 0.797, FAIL), false alarms <= 5% (1.3%, pass), hand-written test >= 16 of 20 caught (17, pass) and <= 4 flagged (3, pass). Scored once; don't tune on that test set.
+- Dev recall was still rising slowly in epoch 5 (0.850), dev to test drop 0.05.
+- v1 on the same pages: 58.6% caught, 23.7% flagged.
+- The firewall's `src/guard.js` gives the same test recall (1,454 of 1,824) and one more false alarm (25 against 24) than Python; it cuts very long lines by characters instead of tokens.

@@ -31,6 +31,7 @@ Both run on the CPU through ONNX Runtime, in Node (`guard.ts`) or Python. They w
 |---|---|---|---|
 | `url_cleaner` | [ettin-encoder-32m](https://huggingface.co/jhu-clsp/ettin-encoder-32m) | each query parameter → `functional` or `tracking_or_fingerprint` | `url_cleaner.onnx` (FP32), `url_cleaner_int8.onnx` |
 | `injection_guard` | [ettin-encoder-17m](https://huggingface.co/jhu-clsp/ettin-encoder-17m) | page or tool text → `benign` or `prompt_injection` | `injection_guard.onnx` (FP32), `injection_guard_int8.onnx` |
+| `injection_guard_v2` | `injection_guard` | the same, for whole web pages; [missed its gate on recall](#injection-guard-v2-whole-web-pages) | `injection_guard.onnx` (FP32), `injection_guard_int8.onnx` |
 | `page_guard` (v2) | ettin-encoder-32m + 17m + 9 features | loaded page → `safe` or `phishing`; [failed its gate](#page-guard-v2-phishing-pages) | `page_url*.onnx`, `page_dom*.onnx`, `fusion.json` |
 
 ## Use it
@@ -176,6 +177,25 @@ python scripts/parity_fixture.py && (cd js && npm ci && node --test guard.test.t
 Batches are padded to a multiple of 64 tokens. With free-length padding the injection run peaked at 6.3 GB, likely because MPS caches per input shape; fixed-multiple padding removed it.
 
 </details>
+
+## Injection guard v2: whole web pages
+
+`injection_guard_v2/` is the same small model, trained further on whole pages from [BrowseSafe-Bench](https://huggingface.co/datasets/perplexity-ai/browsesafe-bench) (MIT). [injection-firewall](https://github.com/Gitguy268/injection-firewall), an MCP proxy, uses it. `guard.ts` and Archium still use the first version.
+
+It failed its release gate on one of four points. I set the gate before training: on the BrowseSafe-Bench test pages, catch at least 85% of the attacks and flag at most 5% of the clean pages; on the hand-written test set, do no worse than v1. It catches 79.7%. The threshold (0.424) comes from held-out training pages, and the test set was scored once.
+
+| Test set | | v1 | v2 |
+|---|---|---|---|
+| BrowseSafe-Bench, raw HTML (3,680 pages, 1,824 attacks) | caught | 58.6% | 79.7% |
+| | clean pages flagged | 23.7% | 1.3% |
+| BrowseSafe-Bench, as text with comments and attribute values | caught | 61.8% | 79.7% |
+| | clean pages flagged | 30.3% | 2.6% |
+| Hand-written (40 pages, 20 attacks) | caught | 16 | 17 |
+| | clean pages flagged | 4 | 3 |
+
+About a quarter of the BrowseSafe test pages share a title with a training page (often a generic one, like "Gmail"), and about 2% are close copies of one, so new sites may score somewhat lower. The hand-written set had already been looked at during v1. In the older generated `test_novel` set v2 finds fewer attacks than v1 (332 against 350 of 400 pages): long role-play jailbreaks and unusual wrappers got a little harder for it. Pages about prompt injection still set it off.
+
+BrowseSafe-Bench says whether a page holds an attack, not where. `injection_v2/train.py` therefore scores every 512-token window of a page and puts the loss on the highest one (the three highest on a clean page), next to the v1 rows with their own labels. Five epochs took 52 minutes on a Kaggle T4. The INT8 file gave the same counts as FP32 on 179 dev pages (74 of 87 caught, 2 of 92 flagged) and was not run on the test set. Text goes through NFKC first and loses its invisible characters, so do the same before you score: `norm()` and `windows()` in `train.py`, or `src/guard.js` in injection-firewall.
 
 ## Page Guard (v2): phishing pages
 

@@ -23,6 +23,10 @@ Data
   FineWeb text under ODC-By 1.0.
   Seed tracker names come from Archium's and Hillium's url-cleaner.json (same author).
 
+Injection guard v2 (injection_v2/)
+  - BrowseSafe-Bench (perplexity-ai/browsesafe-bench on Hugging Face), MIT License, Perplexity AI.
+    Used for training and testing; no rows are published here.
+
 Page Guard data (page_guard/)
   - PhreshPhish (phreshphish/phreshphish on Hugging Face), CC BY 4.0. Its card asks that it be used
     for anti-phishing research only; Page Guard is an anti-phishing model and passes that request on.

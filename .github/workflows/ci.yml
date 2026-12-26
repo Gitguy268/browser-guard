@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
 
       - name: Scripts compile
-        run: python -m py_compile *.py scripts/*.py
+        run: python -m py_compile *.py scripts/*.py injection_v2/*.py
 
       - name: Hand-written eval sets parse and are labelled
         run: |
