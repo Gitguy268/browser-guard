@@ -1,5 +1,5 @@
 torch==2.15.0
-transformers==5.27.0
+transformers==5.27.1
 datasets==5.2.0
 onnx==1.23.2
 onnxruntime==1.32.0
